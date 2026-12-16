@@ -2777,7 +2777,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261216f"; /* [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261216g"; /* [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -16361,8 +16361,23 @@ window.addEventListener("DOMContentLoaded", () => {
     id=id|0; if(id<1||id>12) return "";
     opts=opts||{};
     var p=PAL[id], nm=NAMES[id], lv=Math.max(1,Math.min(5,opts.lv|0||1));
-    return '<span class="sbm'+(opts.lg?' sbm-lg':'')+(lv>=2?' sbm-l'+lv:'')+'" style="--c1:'+p[0]+';--c2:'+p[1]+';--c3:'+p[2]+';--g:'+p[3]+'"'+
-      ' title="'+esc("Sao Bản Mệnh: "+nm+" — huy hiệu siêu sao của chòm sao này. Mỗi cấp Sao Bản Mệnh giảm thêm "+DISC+" Trúc ở các ải Luân Hồi / Độ Kiếp / Phi Thăng (tối đa cấp 5).")+'">'+
+    var tip=' title="'+esc("Sao Bản Mệnh: "+nm+" — huy hiệu siêu sao của chòm sao này. Mỗi cấp Sao Bản Mệnh giảm thêm "+DISC+" Trúc ở các ải Luân Hồi / Độ Kiếp / Phi Thăng (tối đa cấp 5).")+'"';
+    var sty=' style="--c1:'+p[0]+';--c2:'+p[1]+';--c3:'+p[2]+';--g:'+p[3]+'"';
+    /* ===== Lv4 & Lv5: huy hiệu 3D siêu sáng (Lv1-3 giữ nguyên bên dưới) ===== */
+    if(lv>=4){
+      var l5=lv>=5, i, sp="", pt="";
+    function rw(side,n){ return '<span class="sbm-rw sbm-rw'+n+' sbm-'+side+'"><span class="sbm-ring"></span></span>'; }
+      for(i=1;i<=(l5?10:6);i++) sp+='<i class="sbm-st sbm-st'+i+'"></i>';
+      for(i=1;i<=(l5?6:2);i++) pt+='<i class="sbm-pt sbm-pt'+i+'"></i>';
+      if(l5){ for(i=1;i<=4;i++) sp+='<i class="sbm-mote sbm-mote'+i+'"></i>'; }  /* [16/12] Lv5: đom đóm vàng bay lên */
+      return '<span class="sbm sbm-hi sbm-l'+lv+(opts.lg?' sbm-lg':'')+'"'+sty+tip+'>'+
+        '<span class="sbm-bg"></span>'+
+        '<span class="sbm-orb">'+rw("b","1")+(l5?rw("b","2"):'')+
+        '<span class="sbm-core"><span class="sbm-g">'+GLYPH[id]+'\uFE0E</span></span>'+rw("f","1")+(l5?rw("f","2")+'<span class="sbm-flare"></span>':'')+pt+'</span>'+
+        '<span class="sbm-n">'+esc(nm)+'</span>'+
+        '<span class="sbm-lv">'+(l5?'<b class="sbm-crown">👑</b> ':'')+'Lv.'+lv+'</span>'+sp+'</span>';
+    }
+    return '<span class="sbm'+(opts.lg?' sbm-lg':'')+(lv>=2?' sbm-l'+lv:'')+'"'+sty+tip+'>'+
       '<span class="sbm-orb"><span class="sbm-g">'+GLYPH[id]+'\uFE0E</span></span>'+
       '<span class="sbm-n">'+esc(nm)+'</span>'+(lv>=2?'<span class="sbm-lv">'+(lv>=5?'👑 ':'')+'Lv.'+lv+'</span>':'')+
       '<i class="sbm-sp sbm-sp1"></i><i class="sbm-sp sbm-sp2"></i><i class="sbm-sp sbm-sp3"></i>'+(lv>=3?'<i class="sbm-sp sbm-sp4"></i><i class="sbm-sp sbm-sp5"></i>':'')+'</span>';
@@ -16424,6 +16439,114 @@ window.addEventListener("DOMContentLoaded", () => {
     "@media (prefers-reduced-motion:reduce){.sbm.sbm-l4,.sbm.sbm-l5{animation:none;}}"+
     ".sbm.sbm-lg{font-size:17px;margin-left:0;padding:.3em 1.2em .3em .45em;}"+
     "@media (prefers-reduced-motion:reduce){.sbm .sbm-orb::before,.sbm::after,.sbm .sbm-sp{animation:none;}.sbm .sbm-sp{opacity:.85;}}"+
+    /* ================= Lv4 & Lv5: HUY HIỆU 3D SIÊU SÁNG (chỉ nhắm .sbm-hi) ================= */
+    ".sbm.sbm-hi{overflow:visible;animation:none;margin-left:9px;padding:.3em 1.05em .3em .5em;gap:.62em;font-size:11.5px;perspective:260px;" +
+      "background:linear-gradient(180deg,rgba(255,255,255,.38) 0,rgba(255,255,255,0) 46%),linear-gradient(120deg,var(--c1),var(--c2) 55%,var(--c1));background-size:100% 100%,200% 100%;" +
+      "box-shadow:inset 0 2px 1px rgba(255,255,255,.85),inset 0 -3px 5px rgba(0,0,0,.4),0 0 0 1.5px #fff,0 0 0 3px rgba(var(--g),.9),0 2px 0 3px rgba(0,0,0,.22),0 0 14px 3px rgba(var(--g),.95),0 0 26px 6px rgba(var(--g),.5);" +
+      "animation:sbmHiGlow 2.4s ease-in-out infinite,sbmHiBg 5s linear infinite;}"+
+    ".sbm.sbm-hi::after{display:none;}"+
+    ".sbm.sbm-hi .sbm-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:0;pointer-events:none;}"+
+    ".sbm.sbm-hi .sbm-bg::before{content:'';position:absolute;left:-2.4em;top:50%;width:7em;height:7em;margin-top:-3.5em;" +
+      "background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.7) 0 7deg,rgba(255,255,255,0) 7deg 22deg);" +
+      "-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);mix-blend-mode:soft-light;animation:sbmHiRay 9s linear infinite;}"+
+    ".sbm.sbm-hi .sbm-bg::after{content:'';position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-180%) skewX(-20deg);animation:sbmSweep 3.4s ease-in-out infinite;}"+
+    ".sbm.sbm-hi>*:not(.sbm-bg){position:relative;z-index:1;}"+
+    /* quả cầu 3D nổi ra khỏi viên thuốc */
+    ".sbm.sbm-hi .sbm-orb{width:2.45em;height:2.45em;margin:-.42em 0 -.42em -.12em;border-radius:50%;background:none;box-shadow:none;overflow:visible;}"+
+    ".sbm.sbm-hi .sbm-orb::before{display:none;}"+
+    ".sbm.sbm-hi .sbm-core{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1;perspective:60px;" +
+      "background:radial-gradient(circle at 30% 24%,#fff 0,rgba(255,255,255,.85) 9%,rgba(255,255,255,0) 30%),radial-gradient(circle at 36% 32%,#fff 0,var(--c3) 24%,var(--c1) 64%,var(--c2) 118%);" +
+      "box-shadow:inset -.28em -.34em .5em rgba(0,0,0,.32),inset .14em .14em .3em rgba(255,255,255,.95),0 0 0 1.5px #fff,0 0 .9em .25em rgba(var(--g),1),0 0 1.8em .5em rgba(var(--g),.6),0 .3em .5em rgba(0,0,0,.4);animation:sbmHiFloat 3s ease-in-out infinite;}"+
+    ".sbm.sbm-hi .sbm-core::after{content:'';position:absolute;left:19%;top:11%;width:34%;height:20%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));transform:rotate(-28deg);}"+
+    ".sbm.sbm-hi .sbm-g{font-size:1.42em;color:var(--c2);text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 1px rgba(0,0,0,.35),0 0 6px rgba(255,255,255,.9);animation:sbmHiTilt 4s ease-in-out infinite;}"+
+    /* vòng quỹ đạo: nửa sau nằm dưới quả cầu, nửa trước nằm trên quả cầu => cảm giác 3D thật */
+    ".sbm.sbm-hi .sbm-rw{position:absolute;left:-.62em;right:-.62em;top:-.62em;bottom:-.62em;pointer-events:none;}"+
+    ".sbm.sbm-hi .sbm-rw.sbm-b{z-index:0;clip-path:inset(0 0 50% 0);}.sbm.sbm-hi .sbm-rw.sbm-f{z-index:3;clip-path:inset(50% 0 0 0);}"+
+    ".sbm.sbm-hi .sbm-rw2{left:-.8em;right:-.8em;top:-.8em;bottom:-.8em;transform:rotate(-32deg);}"+
+    ".sbm.sbm-hi .sbm-ring{position:absolute;inset:0;border-radius:50%;" +
+      "background:conic-gradient(rgba(var(--g),.15),#fff 14%,rgba(var(--g),1) 36%,rgba(var(--g),.2) 52%,rgba(255,255,255,.95) 76%,rgba(var(--g),.15));" +
+      "-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - .4em),#000 calc(100% - .38em));mask:radial-gradient(farthest-side,transparent calc(100% - .4em),#000 calc(100% - .38em));" +
+      "transform:scaleY(.38) rotate(0deg);animation:sbmHiOrbA 3.2s linear infinite;}"+
+    ".sbm.sbm-hi .sbm-rw2 .sbm-ring{background:conic-gradient(rgba(255,213,79,.2),#FFF8D0 16%,#FFD54F 38%,rgba(255,213,79,.2) 54%,#fff 78%,rgba(255,213,79,.2));" +
+      "-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - .3em),#000 calc(100% - .28em));mask:radial-gradient(farthest-side,transparent calc(100% - .3em),#000 calc(100% - .28em));animation:sbmHiOrbB 4.4s linear infinite;}"+
+    /* hạt sáng bay quanh */
+    ".sbm.sbm-hi .sbm-pt{position:absolute;left:50%;top:50%;width:.36em;height:.36em;margin:-.18em;border-radius:50%;background:#fff;box-shadow:0 0 .5em .15em #fff,0 0 .9em .3em rgba(var(--g),1);animation:sbmHiPt 3.2s linear infinite;}"+
+    ".sbm.sbm-hi .sbm-pt2{animation-duration:4.4s;animation-delay:-1.4s;width:.28em;height:.28em;margin:-.14em;}"+
+    ".sbm.sbm-hi .sbm-pt3{animation-duration:2.6s;animation-delay:-.9s;}.sbm.sbm-hi .sbm-pt4{animation-duration:5.4s;animation-delay:-2.7s;width:.24em;height:.24em;margin:-.12em;}"+
+    ".sbm.sbm-hi .sbm-n{letter-spacing:.35px;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 8px rgba(255,255,255,.65);}"+
+    ".sbm.sbm-hi .sbm-lv{font-size:.88em;padding:.04em .5em;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(0,0,0,.4));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 8px rgba(255,255,255,.55);}"+
+    ".sbm.sbm-hi .sbm-crown{display:inline-block;font-weight:400;animation:sbmHiCrown 1.8s ease-in-out infinite;filter:drop-shadow(0 0 4px #FFD54F);}"+
+    /* sao 4 cánh lấp lánh nhảy trên viên thuốc */
+    ".sbm.sbm-hi .sbm-st{position:absolute;z-index:2;width:.95em;height:.95em;opacity:0;pointer-events:none;background:#fff;" +
+      "clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(var(--g),1));animation:sbmHiStar 2.4s ease-in-out infinite;}"+
+    ".sbm.sbm-hi .sbm-st1{left:30%;top:-.5em;}.sbm.sbm-hi .sbm-st2{right:8%;top:-.35em;animation-delay:.6s;width:.75em;height:.75em;}.sbm.sbm-hi .sbm-st3{right:-.4em;bottom:-.3em;animation-delay:1.2s;}"+
+    ".sbm.sbm-hi .sbm-st4{left:48%;bottom:-.5em;animation-delay:1.8s;width:.7em;height:.7em;}.sbm.sbm-hi .sbm-st5{left:-.35em;bottom:-.2em;animation-delay:.3s;width:.7em;height:.7em;}.sbm.sbm-hi .sbm-st6{left:66%;top:-.45em;animation-delay:1.5s;width:.6em;height:.6em;}"+
+    ".sbm.sbm-l4.sbm-hi .sbm-st4,.sbm.sbm-l4.sbm-hi .sbm-st5,.sbm.sbm-l4.sbm-hi .sbm-st6{display:none;}"+
+    /* Lv5: cực phẩm — viền cầu vồng quay, nền thiên hà, hào quang vàng */
+    ".sbm.sbm-l5.sbm-hi{font-size:12px;margin-left:11px;padding:.34em 1.15em .34em .55em;" +
+      "background:linear-gradient(180deg,rgba(255,255,255,.42) 0,rgba(255,255,255,0) 46%),linear-gradient(110deg,var(--c2),var(--c1) 30%,var(--c1) 50%,var(--c1) 70%,var(--c2));background-size:100% 100%,300% 100%;" +
+      "box-shadow:inset 0 2px 1px rgba(255,255,255,.9),inset 0 -3px 5px rgba(0,0,0,.42),0 0 0 1.5px #fff,0 0 0 3.5px #FFD54F,0 0 0 5px rgba(var(--g),.7),0 3px 0 4px rgba(0,0,0,.24),0 0 18px 4px rgba(var(--g),1),0 0 34px 9px rgba(var(--g),.6),0 0 48px 12px rgba(255,213,79,.25);" +
+      "animation:sbmHiGlow5 2s ease-in-out infinite,sbmHiBg 3.2s linear infinite;}"+
+    ".sbm.sbm-l5.sbm-hi::before{content:'';position:absolute;left:-5px;right:-5px;top:-5px;bottom:-5px;border-radius:999px;z-index:2;pointer-events:none;padding:2.5px;" +
+      "background:linear-gradient(90deg,#ff5252,#ffd54f,#69f0ae,#40c4ff,#b388ff,#ff80ab,#ff5252,#ffd54f,#69f0ae,#40c4ff,#b388ff,#ff80ab,#ff5252);background-size:200% 100%;" +
+      "-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:sbmHiRainbow 3s linear infinite;opacity:.95;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-bg::before{background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.8) 0 6deg,rgba(255,255,255,0) 6deg 18deg);mix-blend-mode:overlay;animation-duration:6s;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-core{box-shadow:inset -.28em -.34em .5em rgba(0,0,0,.3),inset .14em .14em .3em rgba(255,255,255,.95),0 0 0 1.5px #fff,0 0 0 3px #FFD54F,0 0 1.1em .3em rgba(var(--g),1),0 0 2.2em .7em rgba(var(--g),.7),0 .3em .5em rgba(0,0,0,.4);}"+
+    "@keyframes sbmHiGlow{0%,100%{filter:brightness(1) saturate(1.1);}50%{filter:brightness(1.15) saturate(1.3);}}"+
+    "@keyframes sbmHiGlow5{0%,100%{filter:brightness(1) saturate(1.2);}50%{filter:brightness(1.18) saturate(1.45);}}"+
+    "@keyframes sbmHiBg{to{background-position:0 0,200% 0;}}"+
+    "@keyframes sbmHiRay{to{transform:rotate(360deg);}}"+
+    "@keyframes sbmHiRainbow{to{background-position:-200% 0;}}"+
+    "@keyframes sbmHiFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-.1em);}}"+
+    "@keyframes sbmHiTilt{0%,100%{transform:rotateY(-24deg) scale(1);}50%{transform:rotateY(24deg) scale(1.08);}}"+
+    "@keyframes sbmHiOrbA{to{transform:scaleY(.38) rotate(360deg);}}"+
+    "@keyframes sbmHiOrbB{to{transform:scaleY(.38) rotate(-360deg);}}"+
+        "@keyframes sbmHiPt{0%{transform:rotate(0deg) translateX(1.7em) rotate(0deg) scale(1);opacity:1;}50%{opacity:.35;}100%{transform:rotate(360deg) translateX(1.7em) rotate(-360deg) scale(1);opacity:1;}}"+
+    "@keyframes sbmHiStar{0%,100%{opacity:0;transform:scale(.2) rotate(0deg);}50%{opacity:1;transform:scale(1) rotate(90deg);}}"+
+    "@keyframes sbmHiCrown{0%,100%{transform:translateY(0) rotate(-8deg);}50%{transform:translateY(-.14em) rotate(8deg);}}"+
+    "@media (prefers-reduced-motion:reduce){.sbm.sbm-hi,.sbm.sbm-hi *,.sbm.sbm-hi::before{animation:none!important;}.sbm.sbm-hi .sbm-st{opacity:.9;}}"+
+    /* ================= [16/12] Lv5 NÂNG CẤP: lung linh 3D hơn nữa (chỉ .sbm-l5.sbm-hi) ================= */
+    /* hào quang vàng thở ra ngoài viên thuốc (chỉ bóng ngoài, không che nền) */
+    ".sbm.sbm-l5.sbm-hi::after{display:block;content:'';position:absolute;left:-3px;right:-3px;top:-3px;bottom:-3px;border-radius:999px;pointer-events:none;z-index:-1;background:none;" +
+      "box-shadow:0 0 10px 3px rgba(255,213,79,.55),0 0 20px 6px rgba(var(--g),.35);animation:sbm5Halo 2.2s ease-in-out infinite;}"+
+    /* tinh vân xoay bên trong quả cầu + chữ tượng xoay 3D */
+    ".sbm.sbm-l5.sbm-hi .sbm-core{overflow:hidden;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-core::before{content:'';position:absolute;inset:-30%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.85;" +
+      "background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,255,255,.75) 8%,rgba(255,213,79,0) 18%,rgba(var(--g),.0) 30%,rgba(255,255,255,.55) 42%,rgba(255,255,255,0) 52%,rgba(255,213,79,.7) 66%,rgba(255,255,255,0) 78%,rgba(255,255,255,.5) 90%,rgba(255,255,255,0));" +
+      "-webkit-mask:radial-gradient(circle,#000 30%,transparent 62%);mask:radial-gradient(circle,#000 30%,transparent 62%);animation:sbmHiRay 4s linear infinite;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-g{position:relative;z-index:2;backface-visibility:visible;animation:sbm5Spin 5.5s cubic-bezier(.45,.05,.55,.95) infinite;" +
+      "text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 6px #fff,0 0 12px rgba(255,213,79,.95);}"+
+    /* tia sáng chữ thập lấp lánh giữa quả cầu */
+    ".sbm.sbm-l5.sbm-hi .sbm-flare{position:absolute;left:50%;top:50%;width:3.6em;height:3.6em;margin:-1.8em;z-index:4;pointer-events:none;mix-blend-mode:screen;" +
+      "background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.95) 50%,transparent 100%) center/100% .12em no-repeat,linear-gradient(0deg,transparent 0,rgba(255,255,255,.95) 50%,transparent 100%) center/.12em 100% no-repeat," +
+      "radial-gradient(circle,rgba(255,255,255,.9) 0,rgba(255,236,170,.5) 12%,transparent 30%);animation:sbm5Flare 2.6s ease-in-out infinite;}"+
+    /* 4 sao vàng thêm */
+    ".sbm.sbm-l5.sbm-hi .sbm-st7{left:12%;top:-.55em;animation-delay:.9s;width:.8em;height:.8em;background:#FFE082;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-st8{right:24%;bottom:-.55em;animation-delay:2.1s;width:.85em;height:.85em;background:#FFE082;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-st9{right:-.55em;top:-.4em;animation-delay:.45s;width:.7em;height:.7em;background:#fff;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-st10{left:84%;bottom:-.45em;animation-delay:1.35s;width:.6em;height:.6em;background:#FFE082;}"+
+    /* hạt sáng thêm quanh quả cầu (bay ngược chiều, quỹ đạo rộng hơn) */
+    ".sbm.sbm-l5.sbm-hi .sbm-pt5{animation:sbm5Pt 3.8s linear infinite;animation-delay:-1s;width:.3em;height:.3em;margin:-.15em;background:#FFE082;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-pt6{animation:sbm5Pt 5s linear infinite;animation-delay:-3.2s;width:.22em;height:.22em;margin:-.11em;}"+
+    /* đom đóm vàng bay lên từ viên thuốc */
+    ".sbm.sbm-l5.sbm-hi .sbm-mote{position:absolute;z-index:3;bottom:.1em;width:.28em;height:.28em;border-radius:50%;pointer-events:none;opacity:0;background:#FFF8D0;" +
+      "box-shadow:0 0 .4em .12em #FFD54F,0 0 .8em .25em rgba(var(--g),.9);animation:sbm5Mote 3.4s ease-out infinite;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-mote1{left:22%;}.sbm.sbm-l5.sbm-hi .sbm-mote2{left:46%;animation-delay:.85s;animation-duration:3.9s;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-mote3{left:68%;animation-delay:1.7s;}.sbm.sbm-l5.sbm-hi .sbm-mote4{left:86%;animation-delay:2.5s;animation-duration:4.2s;}"+
+    /* tên chữ vàng óng chạy ánh kim (giữ bóng đen để dễ đọc) */
+    ".sbm.sbm-l5.sbm-hi .sbm-n{color:#fff;animation:sbm5Text 2.4s ease-in-out infinite;}"+
+    ".sbm.sbm-l5.sbm-hi .sbm-lv{background:linear-gradient(180deg,#FFF3B0,#FFB300 55%,#E65100);color:#4a2600;text-shadow:0 1px 0 rgba(255,255,255,.6);" +
+      "box-shadow:inset 0 0 0 1px #fff,0 0 10px rgba(255,213,79,.95),0 0 3px #fff;}"+
+    "@keyframes sbm5Sway{0%,100%{transform:perspective(400px) rotateY(-6deg);}50%{transform:perspective(400px) rotateY(6deg);}}"+
+    "@keyframes sbm5Halo{0%,100%{opacity:.55;transform:scale(.97);}50%{opacity:1;transform:scale(1.05);}}"+
+    "@keyframes sbm5Spin{0%{transform:rotateY(0deg) scale(1);}45%{transform:rotateY(180deg) scale(1.12);}50%{transform:rotateY(180deg) scale(1.12);}95%,100%{transform:rotateY(360deg) scale(1);}}"+
+    "@keyframes sbm5Flare{0%,100%{transform:scale(.35) rotate(0deg);opacity:.35;}50%{transform:scale(1.05) rotate(45deg);opacity:1;}}"+
+    "@keyframes sbm5Pt{0%{transform:rotate(360deg) translateX(2.15em) rotate(-360deg);opacity:1;}50%{opacity:.4;}100%{transform:rotate(0deg) translateX(2.15em) rotate(0deg);opacity:1;}}"+
+    "@keyframes sbm5Mote{0%{opacity:0;transform:translateY(0) scale(.6);}15%{opacity:1;}100%{opacity:0;transform:translateY(-2.6em) translateX(.4em) scale(1.1);}}"+
+    "@keyframes sbm5Text{0%,100%{text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(255,255,255,.6);}50%{text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 8px #FFE082,0 0 14px rgba(255,213,79,.9);}}"+
+    "@media (prefers-reduced-motion:reduce){.sbm.sbm-l5.sbm-hi,.sbm.sbm-l5.sbm-hi::after,.sbm.sbm-l5.sbm-hi *{animation:none!important;}.sbm.sbm-l5.sbm-hi .sbm-mote{display:none;}}"+
+    ".sbm.sbm-hi.sbm-lg{font-size:17px;margin-left:0;}"+
+    "#cs-root .sbm-pk .sbm.sbm-hi{margin-left:0;}"+
     /* bảng chọn trong Kho sao */
     "#cs-root .sbm-cur{display:flex;justify-content:center;margin:8px 0 4px;}"+
     "#cs-root .sbm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0;}"+
