@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script>/* [v100] ⚡ FX: chọn mức hiệu ứng trước khi vẽ trang */
+(function(){var H=document.documentElement,v="auto",ph=false,w="";try{v=localStorage.getItem("fx_mode")||"auto";w=localStorage.getItem("fx_auto")||"";}catch(e){}
+  try{ph=matchMedia("(max-width:900px),(pointer:coarse)").matches;}catch(e){}
+  /* mức: 0 đẹp nhất · 1 cân bằng · 2 siêu mượt. Tự động: điện thoại / iPad = 1, máy tính = 0; đo thấy giật thì tự xuống 2 */
+  var F=window.FX={mode:v,phone:ph,lv:v==="auto"?(w==="2"?2:ph?1:0):+v,cbs:[]};
+  F.cls=function(){H.classList.toggle("fx1",F.lv>=1);H.classList.toggle("fx2",F.lv>=2);};F.cls();})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- LỊCH SỬ SỬA (07/10, lần 22) — đi cùng supabase_patch_muc21_ngu_ong_ket_gioi.sql (chi tiết ở LỊCH SỬ TRIỂN KHAI đầu file supabase_schema_the_bai_FULL_v22_ngu_ong_ket_gioi.sql):
@@ -1948,6 +1955,7 @@ W3.lst={bronze:1,silver:2,gold:3,platinum:5,legendary:7};
 </div>
 
 <div class="corner-note">🐼 雅趣学堂 · THẦY MARCUS 🎋</div>
+<button id="fx-btn">⚡ Cấu hình</button>
 <button id="theme-toggle-btn"><span id="theme-toggle-icon">🌙</span><span id="theme-toggle-label">Trà đạo đêm</span></button>
 
 <header>
@@ -2795,7 +2803,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261224d"; /* [24/12 · v99] ⛰️ Linh Mạch Tranh Đoạt: bản đồ mỏ, dò mỏ, đào, cướp, đánh hội đồng, Hộ Pháp, Long Mạch (cần chạy sql_RIENG_web_v99_linh_mach.sql, cần file mine3d.js) + [24/12 · v98] 🐉 5 boss tuần dựng 3D, có dáng cuồng nộ + [24/12 · v97] 🎒 Túi Linh Thú: nâng cấp 6 bậc, đổi thú khi đánh Boss / Tháp / Tướng, máu boss tự cân theo lớp (cần chạy sql_RIENG_web_v97_linh_thu.sql) + [24/12 · v96] 🐉 18 thú truyền thuyết 3D + 🏅 huy hiệu 3D 8 bậc + ♈ Sao Bản Mệnh cấp 4-5 mới + 🏆 bục vinh quang 3D + ♻️ giao diện Ve Chai 3D (cần file web3d.js cùng thư mục; code ở khối W3 cuối file) + [23/12] ⭐ Tam Quốc: tướng càng nhiều sao / sao đỏ / tuyệt kỹ càng cao thì càng rực + [23/12] ⚔️ Tam Quốc: 36 tướng dựng 3D + chuyển động + kỹ xảo xuất chiêu mới (cần file tq3d.js cùng thư mục) + [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261224e"; /* [24/12 · v100] ⚡ Nút Cấu hình hiển thị (Tự động / Đẹp nhất / Cân bằng / Siêu mượt), sửa giật trên iPhone, không đổi SQL + [24/12 · v99] ⛰️ Linh Mạch Tranh Đoạt: bản đồ mỏ, dò mỏ, đào, cướp, đánh hội đồng, Hộ Pháp, Long Mạch (cần chạy sql_RIENG_web_v99_linh_mach.sql, cần file mine3d.js) + [24/12 · v98] 🐉 5 boss tuần dựng 3D, có dáng cuồng nộ + [24/12 · v97] 🎒 Túi Linh Thú: nâng cấp 6 bậc, đổi thú khi đánh Boss / Tháp / Tướng, máu boss tự cân theo lớp (cần chạy sql_RIENG_web_v97_linh_thu.sql) + [24/12 · v96] 🐉 18 thú truyền thuyết 3D + 🏅 huy hiệu 3D 8 bậc + ♈ Sao Bản Mệnh cấp 4-5 mới + 🏆 bục vinh quang 3D + ♻️ giao diện Ve Chai 3D (cần file web3d.js cùng thư mục; code ở khối W3 cuối file) + [23/12] ⭐ Tam Quốc: tướng càng nhiều sao / sao đỏ / tuyệt kỹ càng cao thì càng rực + [23/12] ⚔️ Tam Quốc: 36 tướng dựng 3D + chuyển động + kỹ xảo xuất chiêu mới (cần file tq3d.js cùng thư mục) + [16/12] 🌟 Sao Bản Mệnh Lv4–5 huy hiệu 3D siêu sáng (bản sao_ban_menh_3d của thầy) + Lv5 nâng cấp lung linh hơn: chữ tượng xoay 3D, tinh vân xoay trong quả cầu, tia sáng chữ thập, hào quang vàng thở, đom đóm vàng bay lên, 10 sao lấp lánh, tên chữ vàng óng — Lv1–3 giữ nguyên + [16/12] ♻️ Ve Chai: 🃏 Lật Thẻ Trí Nhớ quà ×2, 200 câu chắc chắn ≥ 170 Trúc (cần sql_RIENG_ve_chai_lat_the_x2) + [16/12] ⚔️ Tam Quốc: đổi mảnh tướng thừa (tướng đã 10★) → 👻 Tướng Hồn, 1 mảnh = 5 Hồn — cần sql_RIENG_tq_doi_manh_v1 + [16/12] ⚔️ Tam Quốc Đợt C: 🗺️ Viễn Chinh chương 6–10 (ải 51–100), 🏺 Thần Vật 8 tướng Cam, 🎖️ Quan Tước (Chiến Công từng tướng) — cần sql_RIENG_tq_dotC_v1 + [16/12] ⚔️ Tam Quốc Đợt B: 🗺️ Viễn Chinh chương 1–5 (50 ải, đánh không giới hạn, kết quả cố định theo đội hình, sao + rương sao) + 📜 Binh Pháp (3 ô / tướng, 8 loại sách) — cần sql_RIENG_tq_dotB_v1 + [16/12] ⚔️ Tam Quốc Đợt A: +15 tướng (36), +4 hợp kích, 📖 Đồ Giám (+% Máu/Công cả đội, quà mốc 12/24/36), ♻️ Truyền Công (đổi cấp 2 tướng, 1 lần/ngày), 🔄 Tái Sinh (hoàn 100% Binh Thư + 80% Trúc) — cần sql_RIENG_tq_dotA_v1 + [16/12] ♾️ Tháp Vô Tận v4: leo TIẾP cả tháng (mùa), bảo vật giữ cả mùa + Ấn tạm thời, giây thưởng theo số tầng leo trong lượt, máu boss tăng tuyến tính, +10 Trúc/tầng mới (tối đa 5.000/tháng), mốc 150–500 + Rương Vô Tận mỗi 100 tầng từ 600, huy hiệu mùa (cần sql_RIENG_thap_vo_tan_v4) + [12/12] 🎲 Ẩn số trận Tam Quốc: 🌦️ Thiên Thời, 👹 Boss Tinh Anh, 🔥 Cuồng Nộ cho bên yếu — bên mạnh thắng ~70%; banner đầu trận, chú thích ở màn kết quả, Bảng Tin khi Cuồng Nộ lật kèo (cần sql_RIENG_tq_an_so_v1) + [12/12] Tam Quốc đợt 3: 🏪 Tiệm Quân Nhu (6 món/tuần, cả lớp cùng hàng), ☯️ Trận Pháp (4 trận, nâng bằng Binh Thư + Trúc), 🔴 Thức Tỉnh sao đỏ 6★–10★ (Lv tối đa 110) (cần sql_RIENG_tq_dot3_v1) + [12/12] ⚔️ Thần Binh & Chiến Mã đợt 2: ghép 20 mảnh, trang bị (vũ khí +8% Công, chiến mã +8% Máu +4 Tốc, đúng chủ ×2), cường hoá không giới hạn cấp; mảnh thêm từ Ve Chai 🟢 và top 3 Boss Lớp (cần sql_RIENG_tq_than_binh_v1) + [12/12] 🎁 Rơi đồ Tam Quốc đợt 1: vé chiến lợi phẩm, 🚩 Cờ Hiệu / 🔖 Ấn Tín, ✉️ Mật Thư (3 câu từ vựng), 👑 Ngọc Tỷ + chọn tướng Cam, mảnh Thần Binh tích luỹ, tab 🎒 Kho Báu; ♾️ quà Vô Tận mỗi lượt + mốc 30/50/75/100 + top tháng; đồ rơi Tháp thường (cần sql_RIENG_tq_roi_do_v1) + [11/12] ♾️ Tháp Vô Tận v3: giây thưởng giảm dần theo tầng, máu boss tầng 51+ tăng 5%/tầng, tối đa 15 phút/lượt, tự lưu mỗi tầng + chốt lượt dở (cần sql_RIENG_thap_vo_tan_v3) + + 🏯 Tháp v2: bảo vật, boss canh cửa, tầng sự kiện, danh hiệu, Vô Tận, bóng ma, Ngục Từ Sai (cần sql_RIENG_thap_v2_bao_vat) + ⚔️ Boss: tuyệt kỹ riêng từng boss (cần sql_RIENG_boss_v7_tuyet_ky) + 🎴 vòng bài bốc thẻ xoay mượt trên điện thoại + 🎋 SỬA ĐỒNG BỘ TRÚC (nhảy số / trừ chậm / mất Trúc khi đồng bộ chen ngang / bùa Boss-Tháp trừ 2 lần) + 📢 Bảng Tin ⚔️ Danh Tướng + 🎋 Tam Quốc: mới vào tự chiêu mộ + ⚡ hợp kích + 🎆 hiệu ứng trận v3 + ✨ Tam Quốc: nâng cấp tuyệt kỹ + ⚔️ Trúc Lâm Tam Quốc + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -21617,7 +21625,7 @@ var TQ3=(function(){
 /* ✨ [3D v1] TQFX — kỹ xảo trận đấu vẽ trên 1 khung canvas duy nhất: hạt sáng, vệt chém, rồng, sét, lửa, trận pháp.
    Chỉ chạy khi đang có hiệu ứng; máy yếu tự bớt hạt; giới hạn độ phân giải ⇒ không giật. */
 var TQFX=(function(){
-  var SP={},TAU=Math.PI*2,LV=0;try{if((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4)LV=1;}catch(e){}  /* LV: 0 nét nhất · 1 vừa · 2 nhẹ — máy chậm tự tăng và nhớ tới khi tải lại trang */
+  var SP={},TAU=Math.PI*2,LV=0;try{if(window.FX&&FX.lv>=2)LV=2;else if((navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4)LV=1;}catch(e){}  /* LV: 0 nét nhất · 1 vừa · 2 nhẹ — máy chậm tự tăng và nhớ tới khi tải lại trang */
   function rgb(h){h=String(h).trim();if(h[0]!=="#")return[255,216,107];if(h.length===4)h="#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];var n=parseInt(h.slice(1,7),16);return[n>>16&255,n>>8&255,n&255];}
   function rgba(h,a){var c=rgb(h);return"rgba("+c[0]+","+c[1]+","+c[2]+","+a+")";}
   function mk(w,h){var c=document.createElement("canvas");c.width=w;c.height=h||w;return c;}
@@ -24088,6 +24096,77 @@ html.w3d-on .bz-bossbox{margin-top:34px}
   function go(){load();poll();}
   var nb=$("lm-nav-btn");if(nb)nb.addEventListener("click",go);
   window.LINHMACH={load:load,quiz:quiz,st:st};
+})();
+</script>
+
+<!-- ============ ⚡ FX — CẤU HÌNH HIỂN THỊ (24/12/2026 · v100) ============
+     FX.lv: 0 đẹp nhất · 1 cân bằng (mặc định trên điện thoại) · 2 siêu mượt. Lưu ở localStorage fx_mode (auto / 0 / 1 / 2), fx_auto = "2" khi máy giật tự hạ.
+     Khối này quét CSS lúc mở trang rồi sửa thẳng các luật tốn máy (hiệu ứng lặp vô hạn, backdrop-filter, drop-shadow...), nhớ giá trị gốc để bật lại được.
+     Hiệu ứng thêm sau này tự được áp dụng, không phải khai báo. Mức 1 giữ chuyển động chỉ dùng transform / opacity; mức 2 tắt mọi chuyển động lặp vô hạn. -->
+<style id="fx-css">
+/* các lớp nền khổng lồ (gấp đôi chiều dài trang): đứng yên, bằng đúng khung nhìn */
+html.fx1 body #lb-card::before,html.fx1 body #view-thebai::before,html.fx1 body #view-thebai::after,html.fx1 body #view-minigames::before{animation:none!important;inset:0!important;will-change:auto!important;transform:none!important}
+html.fx1 body #lb-card::after,html.fx1 body #view-thebai .tb-wrap::before,html.fx1 body #cs-root .cs-wrap::before{display:none!important}
+html.fx1 body #lb-card{border:2px solid #d9a94a!important}
+html.fx1 body::before,html.fx1 body::after{animation:none!important;transform:none;will-change:auto!important}
+html.fx1 body::after{left:0;width:100%}
+html.fx1 body nav.tabs{background:var(--card-bg)!important;-webkit-mask-image:none!important;mask-image:none!important}
+html.fx2 body::before,html.fx2 body::after{display:none!important}
+html.fx2 .w3s,html.fx2 .lm-mist,html.fx2 .pf,html.fx2 .pry,html.fx2 .pgx,html.fx2 .por,html.fx2 .bo3 .bg2,html.fx2 .bo3 .em{display:none!important}
+#fx-btn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;z-index:60;border:1px solid var(--paper-darker,#cdd8c4);background:var(--card-bg,#fff);color:var(--ink,#234);border-radius:99px;min-height:40px;padding:0 13px;font:800 13px "Quicksand",system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+#fx-ov{position:fixed;inset:0;z-index:100050;background:rgba(10,20,15,.6);display:flex;align-items:flex-end;justify-content:center;font-family:"Quicksand",system-ui,sans-serif;font-weight:600}
+#fx-ov .in{position:relative;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#fffdf6;color:#23372a}
+@media(min-width:700px){#fx-ov{align-items:center}#fx-ov .in{border-radius:24px}}
+#fx-ov h3{margin:0 48px 4px 4px;font:800 20px/1.3 "Baloo 2","Quicksand",sans-serif}#fx-ov p{margin:0 4px 12px;font-size:14px;line-height:1.45;color:#4a6152}
+#fx-ov .o{display:flex;width:100%;align-items:center;gap:12px;min-height:66px;margin-bottom:9px;padding:10px 12px;border-radius:16px;border:2px solid #d8e0cf;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#fx-ov .o i{font-style:normal;font-size:28px}#fx-ov .o b{display:block;font-size:16px}#fx-ov .o small{display:block;font-size:13px;line-height:1.35;color:#5a7062}#fx-ov .o.on{border-color:#1f9d60;background:#e8f8ee}#fx-ov .o.on::after{content:"✓";margin-left:auto;font-weight:900;color:#1f9d60;font-size:20px}
+#fx-ov .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#e8eee2;color:inherit;font-size:16px;cursor:pointer}
+/* mức cân bằng: ngoài màn hình thì tắt hẳn (không chỉ tạm dừng) để trả bộ nhớ; Bảng Xếp Hạng chỉ bục Top 3 và dòng của mình còn chuyển động */
+html.fx1 .w3-off,html.fx1 .w3-off *,html.fx1 .w3-off::before,html.fx1 .w3-off::after,html.fx1 .w3-off *::before,html.fx1 .w3-off *::after{animation:none!important}
+html.fx1 .lbx-item:not(.lb-me):not(.me),html.fx1 .lbx-item:not(.lb-me):not(.me)::before,html.fx1 .lbx-item:not(.lb-me):not(.me)::after,html.fx1 .lbx-item:not(.lb-me):not(.me) *,html.fx1 .lbx-item:not(.lb-me):not(.me) *::before,html.fx1 .lbx-item:not(.lb-me):not(.me) *::after{animation:none!important}
+/* sửa lỗi có từ v97: ô Lực Chiến ở tab Tam Quốc trùng tên class với khung Linh Thú nên bị co lại */
+.tq-stats .pw{display:block;width:auto;height:auto;line-height:normal;vertical-align:baseline}
+/* chữ trên nhãn ĐÃ HÓA HÌNH luôn đọc được kể cả với thú màu sáng */
+#ph-transform-tag{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 5px rgba(0,0,0,.6)}
+/* vòng nét đứt quanh khung Gấu Trúc bị kéo dài bằng cả trang (hơn 6.000px) rồi xoay liên tục, gần như không nhìn thấy mà rất nặng máy => bỏ */
+#ph-aura-ring{display:none!important}
+</style>
+<script id="fx-js">
+(function(){"use strict";
+  var F=window.FX;if(!F)return;var seen=[],R=[],heavy={},from={};
+  /* Quét toàn bộ CSS 1 lần, ghi nhớ giá trị gốc của từng luật tốn máy để bật / tắt được ngay, không cần tải lại trang */
+  var HV=/^(?:-webkit-)?(?:filter|box-shadow|background|width|height|left|right|top|bottom|margin|padding|clip-path|mask|text-shadow|stroke|border|inset|font|--)/;
+  function kfs(rs){for(var i=0;i<rs.length;i++){var r=rs[i];if(r.type===7){var h=false;for(var j=0;j<r.cssRules.length&&!h;j++){var st=r.cssRules[j].style;for(var k=0;k<st.length;k++)if(HV.test(st[k])){h=true;break;}}heavy[r.name]=h;from[r.name]=null;for(j=0;j<r.cssRules.length;j++)if(/(^|,)\s*(0%|from)/.test(r.cssRules[j].keyText)){st=r.cssRules[j].style;from[r.name]={t:st.getPropertyValue('transform'),o:st.getPropertyValue('opacity')};}}else if(r.cssRules&&r.type!==1)kfs(r.cssRules);}}
+  function cut(names,its,lv){var a=names.split(/\s*,\s*/),b=its.split(/\s*,\s*/),ch=false,o=a.map(function(n,i){if(b[i%b.length]==="infinite"&&(lv>=2||heavy[n])){ch=true;return"none";}return n;});return ch?o.join(", "):null;}
+  function rec(st,p,v1,v2){R.push({s:st,p:p,o:st.getPropertyValue(p),i:st.getPropertyPriority(p),v:[null,v1,v2]});}
+  function rules(rs){for(var i=0;i<rs.length;i++){var r=rs[i];if(r.style&&r.type===1){var st=r.style,an=st.animationName||st.webkitAnimationName,it=st.animationIterationCount||st.webkitAnimationIterationCount,sel=r.selectorText||"";
+        if(sel.indexOf("html.fx")===0)continue;
+        if(an&&an!=="none"&&it&&it.indexOf("infinite")>=0){var c1=cut(an,it,1),c2=cut(an,it,2);rec(st,"animation-name",c1,c2);
+          /* tắt chuyển động thì đứng ở khung hình đầu, để vật không bị lệch chỗ */
+          var a0=an.split(/\s*,\s*/)[0],f0=from[a0];if(f0&&it.split(/\s*,\s*/)[0]==="infinite"){if(f0.t)rec(st,"transform",heavy[a0]?f0.t:null,f0.t);if(f0.o)rec(st,"opacity",heavy[a0]?f0.o:null,f0.o);}}
+        else if(!an&&/infinite/.test(st.cssText)&&st.getPropertyValue("animation"))rec(st,"animation",null,"none");
+        ["backdrop-filter","-webkit-backdrop-filter"].forEach(function(p){var v=st.getPropertyValue(p);if(v&&v!=="none")rec(st,p,"none","none");});
+        var f=st.getPropertyValue("filter");if(f&&/drop-shadow|blur/.test(f)){var g=f.replace(/drop-shadow\((?:[^()]|\([^()]*\))*\)|blur\([^)]*\)/g,"").trim()||"none";rec(st,"filter",/infinite/.test(st.cssText)||/blur\((?:[6-9]|\d\d)/.test(f)?g:null,g);}
+        if(st.getPropertyValue("mix-blend-mode"))rec(st,"mix-blend-mode",null,"normal");
+        if(st.getPropertyValue("background-attachment"))rec(st,"background-attachment","scroll","scroll");
+        if(st.getPropertyValue("will-change"))rec(st,"will-change","auto","auto");}
+      else if(r.cssRules&&r.type!==7)rules(r.cssRules);}}
+  function scan(){var L=document.styleSheets,nw=[],i;for(i=0;i<L.length;i++)if(seen.indexOf(L[i])<0){try{if(L[i].cssRules){nw.push(L[i]);seen.push(L[i]);}}catch(e){seen.push(L[i]);}}
+    if(!nw.length)return 0;nw.forEach(function(s){kfs(s.cssRules);});var n=R.length;nw.forEach(function(s){if((s.ownerNode||{}).id!=="w3-img")rules(s.cssRules);});return n+1;}
+  function put(from){for(var i=from||0;i<R.length;i++){var x=R[i],v=F.lv?x.v[F.lv]:null,t=v==null?x.o:v;if(x.c===undefined)x.c=x.o;if(x.c!==t){x.s.setProperty(x.p,t,x.i);x.c=t;}}}
+  F.apply=function(){F.cls();scan();put(0);};
+  F.set=function(m){F.mode=m;try{localStorage.setItem("fx_mode",m);localStorage.removeItem("fx_auto");}catch(e){}F.lv=m==="auto"?(F.phone?1:0):+m;F.apply();watch();F.n=R.length;};
+  /* Tự động: đo khung hình khi trang đang mở; giật kéo dài thì tự chuyển Siêu mượt */
+  var raf=0,bad=0;function watch(){cancelAnimationFrame(raf);raf=0;bad=0;if(F.mode!=="auto"||F.lv>=2)return;var n=0,t0=0,last=0;
+    raf=requestAnimationFrame(function f(t){if(!t0||t-last>1000||document.hidden){t0=t;n=0;}last=t;n++;if(t-t0>=3000){var fps=(n-1)/(t-t0)*1000;t0=t;n=1;bad=fps<42?bad+1:Math.max(0,bad-1);
+        if(bad>=3){F.lv=2;try{localStorage.setItem("fx_auto","2");}catch(e){}F.apply();raf=0;try{showToast("🚀 Máy đang giật nên web tự bật chế độ Siêu mượt. Đổi lại ở nút ⚡ Cấu hình","success");}catch(e){}return;}}
+      raf=requestAnimationFrame(f);});}
+  function menu(){var o=document.createElement("div");o.id="fx-ov";function dr(){var L=[["auto","🤖","Tự động",'Web tự chọn theo máy của bạn'+(F.mode==="auto"?' (đang dùng: '+["Đẹp nhất","Cân bằng","Siêu mượt"][F.lv]+')':'')],["0","✨","Đẹp nhất","Đủ mọi hiệu ứng, dành cho máy tính và máy mạnh"],["1","⚖️","Cân bằng","Vẫn có chuyển động, bỏ phần nặng máy"],["2","🚀","Siêu mượt","Tắt hiệu ứng chạy liên tục, nhẹ máy và đỡ tốn pin nhất"]];
+      o.innerHTML='<div class="in"><button class="x" aria-label="Đóng">✕</button><h3>⚡ Cấu hình hiển thị</h3><p>Web bị giật hoặc máy nóng? Chọn <b>Siêu mượt</b> nhé. Điểm và luật chơi không thay đổi.</p>'+L.map(function(x){return'<button class="o'+(F.mode===x[0]?" on":"")+'" data-m="'+x[0]+'"><i>'+x[1]+'</i><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span></button>';}).join("")+'</div>';}
+    dr();document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.closest(".x"))return o.remove();var b=e.target.closest("[data-m]");if(b){F.set(b.getAttribute("data-m"));dr();}};}
+  F.menu=menu;
+  function boot(){F.apply();watch();var b=document.getElementById("fx-btn");if(b)b.onclick=menu;document.addEventListener("click",function(){setTimeout(function(){var n=scan();if(n)put(n-1);},400);},{passive:true});setTimeout(function(){var n=scan();if(n)put(n-1);},3500);}
+  F.apply();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
 </script>
 </body>
